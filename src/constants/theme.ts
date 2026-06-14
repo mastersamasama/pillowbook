@@ -1,30 +1,10 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
+// App-wide design tokens. Color truth lives in `Palette` (JS reads: icons, ActivityIndicator,
+// inline rgba) and tailwind.config.js (className tokens) — unifying the two is tracked as the
+// theme-system-unification spec.
 
 import '@/global.css';
 
 import { Platform } from 'react-native';
-
-export const Colors = {
-  light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-  },
-  dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-  },
-} as const;
-
-export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
   ios: {
@@ -63,3 +43,35 @@ export const Spacing = {
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
+
+/**
+ * JS-side color tokens. lucide icons take a `color` prop (not a className), static-styled
+ * components need literal values, and ActivityIndicator/placeholderTextColor are JS props —
+ * they all read from here. The values live in `src/constants/colors.js`, the SAME module
+ * `tailwind.config.js` requires, so className tokens and JS tokens can never drift.
+ * `withAlpha(Palette.brand, 0.12)` replaces hand-written rgba literals.
+ */
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const tokens = require('./colors') as {
+  palette: Record<
+    | 'brand' | 'brandDark' | 'gold' | 'goldDeep' | 'paper' | 'paperDark' | 'surface'
+    | 'surfaceDark' | 'ink' | 'inkDark' | 'inkSoft' | 'neutral' | 'neutralDark'
+    | 'neutral100' | 'neutral200' | 'neutral300' | 'neutral600' | 'neutral700' | 'neutral800'
+    | 'danger' | 'dangerSoft' | 'dangerMuted' | 'success' | 'white' | 'black',
+    string
+  >;
+  withAlpha: (hex: string, alpha: number) => string;
+};
+
+export const Palette = tokens.palette;
+export const withAlpha = tokens.withAlpha;
+
+/** Muted/placeholder gray that stays legible in either scheme. */
+export function neutralFor(dark: boolean): string {
+  return dark ? Palette.neutralDark : Palette.neutral;
+}
+
+/** Primary text/icon ink for the given scheme. */
+export function inkFor(dark: boolean): string {
+  return dark ? Palette.inkDark : Palette.ink;
+}
