@@ -1,43 +1,183 @@
 {
-  "name": "book-catalogue-modern",
+  "name": "pillowbook",
   "main": "expo-router/entry",
   "version": "1.0.0",
+  "license": "MIT",
   "dependencies": {
     "@expo/ui": "~56.0.14",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "@zxing/browser": "^0.2.0",
+    "@zxing/library": "^0.23.0",
     "expo": "~56.0.6",
+    "expo-camera": "~56.0.7",
+    "expo-clipboard": "~56.0.4",
     "expo-constants": "~56.0.16",
+    "expo-crypto": "~56.0.4",
     "expo-device": "~56.0.4",
+    "expo-document-picker": "~56.0.4",
     "expo-font": "~56.0.5",
     "expo-glass-effect": "~56.0.4",
     "expo-image": "~56.0.9",
+    "expo-image-manipulator": "~56.0.4",
+    "expo-image-picker": "~56.0.14",
     "expo-linking": "~56.0.12",
+    "expo-localization": "~56.0.6",
+    "expo-media-library": "^56.0.7",
     "expo-router": "~56.2.7",
+    "expo-sharing": "~56.0.15",
     "expo-splash-screen": "~56.0.10",
+    "expo-sqlite": "~56.0.4",
     "expo-status-bar": "~56.0.4",
     "expo-symbols": "~56.0.5",
     "expo-system-ui": "~56.0.5",
     "expo-web-browser": "~56.0.5",
+    "i18next": "^25.6.1",
+    "lucide-react-native": "^1.17.0",
+    "nativewind": "^4.2.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
+    "react-i18next": "^15.7.4",
     "react-native": "0.85.3",
     "react-native-gesture-handler": "~2.31.1",
     "react-native-reanimated": "4.3.1",
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "4.25.2",
+    "react-native-sortables": "^1.9.4",
+    "react-native-svg": "15.15.4",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.8.3"
+    "react-native-worklets": "0.8.3",
+    "valibot": "^1.4.1"
   },
   "devDependencies": {
+    "@testing-library/jest-native": "^5.4.3",
+    "@testing-library/react-native": "^13.3.3",
+    "@types/jest": "^30.0.0",
     "@types/react": "~19.2.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-expo": "~56.0.4",
+    "react-test-renderer": "19.2.6",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "jest": {
+    "projects": [
+      {
+        "displayName": "node",
+        "preset": "jest-expo/node",
+        "setupFiles": [
+          "<rootDir>/jest.setup.js"
+        ],
+        "testMatch": [
+          "<rootDir>/src/lib/**/*.test.ts",
+          "<rootDir>/src/lib/**/*.test.tsx",
+          "<rootDir>/src/db/**/*.test.ts",
+          "<rootDir>/src/db/**/*.test.tsx"
+        ],
+        "moduleFileExtensions": [
+          "web.ts",
+          "web.tsx",
+          "web.js",
+          "web.jsx",
+          "ts",
+          "tsx",
+          "js",
+          "jsx",
+          "json"
+        ],
+        "moduleNameMapper": {
+          "^@/global\\.css$": "<rootDir>/jest.css-mock.js",
+          "\\.css$": "<rootDir>/jest.css-mock.js",
+          "^@/(.*)$": "<rootDir>/src/$1"
+        },
+        "transformIgnorePatterns": [
+          "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|nativewind|react-native-css-interop|react-native-reanimated|react-native-worklets|react-native-gesture-handler|react-native-sortables|@react-native-async-storage/.*))"
+        ]
+      },
+      {
+        "displayName": "components",
+        "preset": "jest-expo/ios",
+        "setupFiles": [
+          "<rootDir>/jest.setup.js"
+        ],
+        "testMatch": [
+          "<rootDir>/src/components/**/*.test.ts",
+          "<rootDir>/src/components/**/*.test.tsx",
+          "<rootDir>/src/app/**/*.test.ts",
+          "<rootDir>/src/app/**/*.test.tsx",
+          "<rootDir>/src/hooks/**/*.test.ts",
+          "<rootDir>/src/hooks/**/*.test.tsx"
+        ],
+        "moduleFileExtensions": [
+          "web.ts",
+          "web.tsx",
+          "web.js",
+          "web.jsx",
+          "ts",
+          "tsx",
+          "js",
+          "jsx",
+          "json"
+        ],
+        "moduleNameMapper": {
+          "^@/global\\.css$": "<rootDir>/jest.css-mock.js",
+          "\\.css$": "<rootDir>/jest.css-mock.js",
+          "^@/(.*)$": "<rootDir>/src/$1"
+        },
+        "transformIgnorePatterns": [
+          "node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg|nativewind|react-native-css-interop|react-native-reanimated|react-native-worklets|react-native-gesture-handler|react-native-sortables|@react-native-async-storage/.*))"
+        ]
+      }
+    ],
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/.expo/",
+      "/dist/"
+    ],
+    "collectCoverageFrom": [
+      "src/**/*.{ts,tsx}",
+      "!src/**/*.d.ts",
+      "!src/**/__tests__/**",
+      "!src/**/*.test.ts",
+      "!src/**/*.test.tsx",
+      "!src/**/*.native.ts",
+      "!src/**/*.native.tsx",
+      "!src/db/persistence.native.ts",
+      "!src/components/animated-icon.web.tsx",
+      "!src/components/animated-icon.tsx",
+      "!src/components/themed-text.tsx",
+      "!src/components/themed-view.tsx",
+      "!src/components/external-link.tsx",
+      "!src/components/hint-row.tsx",
+      "!src/components/web-badge.tsx",
+      "!src/components/Scanner.tsx",
+      "!src/i18n/**",
+      "!src/constants/**",
+      "!src/components/ui/collapsible.tsx",
+      "!src/hooks/use-color-scheme.ts",
+      "!src/hooks/use-color-scheme.web.ts",
+      "!src/hooks/use-theme.ts",
+      "!src/app/_layout.tsx",
+      "!src/app/index.tsx"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   },
   "private": true
 }

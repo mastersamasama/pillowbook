@@ -1,56 +1,128 @@
-# Welcome to your Expo app 👋
+<div align="center">
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+# 📖 Pillowbook · 枕書
 
-## Get started
+**A calm, offline-first home for your personal library.**
 
-1. Install dependencies
+Catalogue every book you own, scan a barcode to add one in seconds, and browse it all — beautifully grouped, sorted, and themed — with zero accounts and zero cloud.
 
-   ```bash
-   npm install
-   ```
+**English** · [简体中文](./README.zh-Hans.md)
 
-2. Start the app
+![platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Expo SDK](https://img.shields.io/badge/Expo-SDK%2056-000020?logo=expo&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.85-61DAFB?logo=react&logoColor=white)
+![license](https://img.shields.io/badge/license-MIT-green)
+![version](https://img.shields.io/badge/version-1.0.0-2E5E4E)
 
-   ```bash
-   npx expo start
-   ```
+<br />
 
-In the output, you'll find options to open the app in a
+<img src="./docs/screenshots/01-library.png" alt="Library home" width="30%" />
+&nbsp;
+<img src="./docs/screenshots/02-detail.png" alt="Book detail" width="30%" />
+&nbsp;
+<img src="./docs/screenshots/08-lookup.png" alt="Add a book" width="30%" />
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+<sub>Home library · Book detail · Add a book</sub>
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+</div>
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## ✨ Highlights
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <b>🔒 Offline &amp; private</b><br />
+      Everything lives in a local database on your phone. No account, no sign-up, no network required.
+    </td>
+    <td width="33%" valign="top">
+      <b>📷 Add in seconds</b><br />
+      Scan a barcode (camera or photo) or type an ISBN. Details are fetched from Google Books, with OpenLibrary as a fallback.
+    </td>
+    <td width="33%" valign="top">
+      <b>🗂️ Organise your way</b><br />
+      Multi-shelf membership, <b>8 grouping modes</b>, and <b>4 sort orders</b> — collapse, expand, and find any book fast.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <b>🎚️ Cards your size</b><br />
+      Pick a density — Detailed, Standard, Minimal — or <b>build your own</b> card field-by-field.
+    </td>
+    <td width="33%" valign="top">
+      <b>🌍 10 languages</b><br />
+      English, 简体中文, 繁體中文, Español, Français, Русский, हिन्दी, ไทย, 한국어, 日本語 — plus follow-system.
+    </td>
+    <td width="33%" valign="top">
+      <b>🌗 Light &amp; dark</b><br />
+      A warm paper light theme and a restful dark theme, following the system or fixed to your choice.
+    </td>
+  </tr>
+</table>
+
+Plus: **JSON backup & restore**, **import from the original Book Catalogue CSV export**, long-press any field to copy, and a built-in crash log you can export.
+
+---
+
+## 📱 More screenshots
+
+| Edit a book | Settings | Languages |
+|:---:|:---:|:---:|
+| ![Edit book](./docs/screenshots/04-edit.png) | ![Settings](./docs/screenshots/03-settings.png) | ![Languages](./docs/screenshots/05-languages.png) |
+| **Dark · Library** | **Dark · Settings** | |
+| ![Dark library](./docs/screenshots/07-library-dark.png) | ![Dark settings](./docs/screenshots/06-settings-dark.png) | |
+
+---
+
+## 📥 Download
+
+Grab the latest signed APK from the [**Releases**](../../releases) page and install it on any Android phone (arm64-v8a).
+
+> When your system language is Chinese, the app appears on your home screen as **枕书 / 枕書**; otherwise as **Pillowbook**.
+
+---
+
+## 🛠️ Build from source
+
+Requires Node.js, [pnpm](https://pnpm.io/), and the Android SDK.
 
 ```bash
-npm run reset-project
+pnpm install              # install dependencies
+npx expo run:android      # build & launch on a device/emulator
+pnpm test                 # run the test suite
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Build a release APK:
 
-### Other setup steps
+```bash
+npx expo prebuild -p android        # generate the android/ project
+cd android && ./gradlew assembleRelease
+# → android/app/build/outputs/apk/release/app-release.apk
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+> Behind a restricted network? Pass an Aliyun mirror init script:
+> `./gradlew assembleRelease --init-script /path/to/aliyun-init.gradle`
 
-## Learn more
+---
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🧱 Tech stack
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **React Native 0.85** on **Expo SDK 56** with **expo-router** (typed routes)
+- **NativeWind v4** (Tailwind) for styling · **Reanimated 4** for motion
+- **expo-sqlite** local database · **AsyncStorage** for settings
+- **expo-camera** + **ZXing** barcode scanning · **i18next** for localisation
+- **Jest** + **React Native Testing Library** (53 test suites)
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 🙏 Credits
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Pillowbook is a modern, ground-up rewrite inspired by the original open-source
+[**Book Catalogue**](https://github.com/eleybourn/Book-Catalogue) for Android.
+Its CSV export format is supported directly, so longtime users can bring their
+whole library across.
+
+## 📄 License
+
+[MIT](./LICENSE)

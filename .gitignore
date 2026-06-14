@@ -3,6 +3,13 @@
 # dependencies
 node_modules/
 
+# test coverage (generated)
+coverage/
+
+# tooling / local workspace (AI specs, editor agent config)
+.kiro/
+.claude/
+
 # Expo
 .expo/
 dist/
@@ -41,3 +48,9 @@ example
 # generated native folders
 /ios
 /android
+
+# root-level debug artifacts (device screenshots / uiautomator dumps)
+# anchored to repo root — does NOT affect docs/screenshots/ or assets/
+/*.png
+/*.xml
+/*.txt
